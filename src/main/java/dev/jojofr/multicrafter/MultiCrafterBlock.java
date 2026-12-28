@@ -598,21 +598,16 @@ public class MultiCrafterBlock extends Block {
         
         @Override
         public boolean acceptPayload(Building source, Payload payload) {
-            if (autoSelectRecipe) {
-                boolean valid = false;
-                int payloadCapacity = 0;
-                for (Recipe recipe : recipes) {
-                    if (recipe.unlockedNow() && recipe.input.hasPayloads() && recipe.input.acceptPayload(payload)) {
-                        valid = true;
-                        payloadCapacity = recipe.input.getPayloadRequirements(payload);
-                        break;
-                    }
-                }
-                
-                return valid && payloadInput.get(payload.content()) < payloadCapacity;
+            if (this.payload != null) return false;
+            
+            int stored = payloadInput.get(payload.content());
+            if (!autoSelectRecipe) return currentRecipe != null && stored < currentRecipe.input.getPayloadRequirements(payload);
+            
+            for (Recipe recipe : recipes) {
+                if (stored < recipe.input.getPayloadRequirements(payload) && recipe.unlockedNow()) return true;
             }
             
-            return currentRecipe != null && currentRecipe.input.hasPayloads() && currentRecipe.input.acceptPayload(payload) && payloadInput.get(payload.content()) < currentRecipe.input.getPayloadRequirements(payload);
+            return false;
         }
         
         // TODO handle? give user choice?
@@ -756,8 +751,9 @@ public class MultiCrafterBlock extends Block {
             if(payVector.within(dest, 0.001f)) {
                 payVector.clamp(-size * Vars.tilesize / 2f, -size * Vars.tilesize / 2f, size * Vars.tilesize / 2f, size * Vars.tilesize / 2f);
                 
-                if(canMove) if(movePayload(payload)) payload = null;
-                else if(canDump) dumpPayload();
+                if(canMove) {
+                    if (movePayload(payload)) payload = null;
+                } else if(canDump) dumpPayload();
             }
         }
         
