@@ -27,5 +27,5 @@ A library for mods that allows you to create factories with [yellow[]]multiple r
 '''
 
 hideBrowser: false
-hidden: true
+hidden: false
 dependencies: []

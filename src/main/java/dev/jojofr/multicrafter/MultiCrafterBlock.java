@@ -912,7 +912,12 @@ public class MultiCrafterBlock extends Block {
                 seed = read.i();
             }
             
-            int index = Mathf.clamp(read.i(), 0, recipes.size - 1);
+            int index = read.i();
+            if (index < 0 || index >= recipes.size) {
+                Log.warn("[MultiCrafter] '@' at (@, @) received recipe index @, but it only has @ recipes. Using the closest one.",
+                    block.name, tile.x, tile.y, index, recipes.size);
+                index = Mathf.clamp(index, 0, recipes.size - 1);
+            }
             setCurrentRecipe(index, false);
         }
         
