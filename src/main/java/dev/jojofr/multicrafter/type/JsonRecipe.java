@@ -9,6 +9,7 @@ import mindustry.content.TechTree;
 import mindustry.entities.Effect;
 import mindustry.game.Objectives;
 import mindustry.io.SaveVersion;
+import mindustry.type.Item;
 import mindustry.type.ItemStack;
 import mindustry.world.Block;
 import mindustry.world.draw.DrawBlock;
@@ -48,6 +49,7 @@ public class JsonRecipe {
     public float minEfficiency = Float.NaN;
     
     public boolean randomOutput = false;
+    public Item[] byproducts = {};
     
     public boolean unlocked = false;
     public boolean alwaysUnlocked = false;
@@ -106,6 +108,8 @@ public class JsonRecipe {
         recipe.randomOutput = this.randomOutput;
         if (randomOutput && (output.hasLiquids() || output.hasPower() || output.hasHeat() || output.hasPayloads()))
             throw new IllegalArgumentException("Recipe '" + recipe.name + "' is set to random output, but has non-item outputs. Random output only works with items.");
+        
+        recipe.byproducts = this.byproducts;
         
         if (this.unlocked) recipe.isUnlocked();
         recipe.alwaysUnlocked = this.alwaysUnlocked;

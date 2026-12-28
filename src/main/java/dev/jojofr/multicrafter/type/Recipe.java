@@ -15,6 +15,7 @@ import mindustry.entities.Effect;
 import mindustry.gen.Icon;
 import mindustry.gen.Tex;
 import mindustry.graphics.Pal;
+import mindustry.type.Item;
 import mindustry.ui.Bar;
 import mindustry.world.draw.DrawBlock;
 import mindustry.world.draw.DrawDefault;
@@ -71,6 +72,13 @@ public class Recipe extends UnlockableContent {
      * Only works when the recipe has item outputs and no other outputs (liquids, power, heat, payloads).
      */
     public boolean randomOutput = false;
+    
+    /**
+     * Output items that never stop the recipe: once the block is full of one of them, the excess is destroyed. Never {@code null}.
+     * <p>
+     * The other outputs still stop the recipe when they are full.
+     */
+    public Item[] byproducts = {};
     
     /** Drawer used to render this recipe's block visuals. */
     public DrawBlock drawer = new DrawDefault();
@@ -290,6 +298,12 @@ public class Recipe extends UnlockableContent {
             throw new IllegalArgumentException("Recipe '" + this.name + "' is set to random output, but has non-item outputs. Random output only works with items.");
         
         this.randomOutput = randomOutput;
+        return this;
+    }
+    
+    /** Sets the output items whose excess is destroyed instead of stopping the recipe, see {@link #byproducts}. */
+    public Recipe withByproducts(Item... byproducts) {
+        this.byproducts = byproducts;
         return this;
     }
     

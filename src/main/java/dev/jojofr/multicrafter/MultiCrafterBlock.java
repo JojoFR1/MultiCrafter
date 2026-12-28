@@ -77,6 +77,13 @@ public class MultiCrafterBlock extends Block {
     public int[] liquidOutputDirections = {-1};
     public boolean dumpExtraLiquid = true;
     public boolean ignoreLiquidFullness = false;
+    /**
+     * Whether a full output item is destroyed instead of stopping the recipe, the same way {@link #dumpExtraLiquid} works for liquids.
+     * The recipe only stops once none of its outputs has room left.
+     * <p>
+     * To only destroy some items, use {@link Recipe#byproducts} instead.
+     */
+    public boolean dumpExtraItems = false;
     
     public float payloadSpeed = 0.7f;
     public float payloadRotateSpeed = 5f;
@@ -388,11 +395,10 @@ public class MultiCrafterBlock extends Block {
             
             if (currentRecipe.randomOutput) {
                 Item item = randomOutputItem();
-                if (item != null && items.get(item) < itemCapacity) offload(item);
+                if (item != null) produce(item, 1);
             } else {
                 for (ItemStack output : currentRecipe.output.getItems())
-                    for (int i = 0; i < output.amount; i++)
-                        offload(output.item);
+                    produce(output.item, output.amount);
             }
             
             if (currentRecipe.output.hasPayloads())
@@ -405,6 +411,19 @@ public class MultiCrafterBlock extends Block {
             }
             
             progress %= 1f;
+        }
+        
+        /** Gives an output item to a neighbor, or store it. What does not fit is destroyed if {@link #canDestroy(Item)} allows it. */
+        protected void produce(Item item, int amount) {
+            for (int i = 0; i < amount; i++) {
+                if (items.get(item) >= itemCapacity && canDestroy(item) && !dump(item)) return;
+                offload(item);
+            }
+        }
+        
+        /** @return whether the excess of this output item is destroyed when the block is full of it. */
+        public boolean canDestroy(Item item) {
+            return dumpExtraItems || (currentRecipe != null && Structs.contains(currentRecipe.byproducts, item));
         }
         
         protected @Nullable Item randomOutputItem() {
@@ -439,7 +458,7 @@ public class MultiCrafterBlock extends Block {
         
         public float getProgressIncrease(float baseTime) {
             if (currentRecipe == null) return 0f;
-            if (ignoreLiquidFullness) return super.getProgressIncrease(baseTime);
+            if (ignoreLiquidFullness || (dumpExtraItems && dumpExtraLiquid)) return super.getProgressIncrease(baseTime);
             
             float max = 1f;
             float scaling = 1f;
@@ -477,19 +496,22 @@ public class MultiCrafterBlock extends Block {
             IOEntry output = currentRecipe.output;
             if (output.hasPayloads() && payloadOutput.any()) return false;
             
+            boolean hasSpace = output.hasPower() || output.hasHeat() || output.hasPayloads();
             for (ItemStack stack : output.getItems()) {
                 int amount = currentRecipe.randomOutput ? 1 : stack.amount;
-                if (items.get(stack.item) + amount > itemCapacity) return false;
+                if (items.get(stack.item) + amount <= itemCapacity) hasSpace = true;
+                else if (!canDestroy(stack.item)) return false;
             }
             
-            if (!output.hasLiquids() || ignoreLiquidFullness) return true;
+            if (!output.hasLiquids()) return hasSpace || output.hasItems();
+            if (ignoreLiquidFullness) return true;
             
             boolean hasLiquidSpace = false;
             for (LiquidStack stack : output.getLiquids()) {
                 if (liquids.get(stack.liquid) < liquidCapacity - 0.001f) hasLiquidSpace = true;
                 else if (!dumpExtraLiquid) return false;
             }
-            return hasLiquidSpace;
+            return hasLiquidSpace || (dumpExtraItems && hasSpace);
         }
         
         @Override

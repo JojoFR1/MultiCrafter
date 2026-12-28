@@ -39,6 +39,10 @@ public class ExampleBlocks {
             // Values: -1 = all sides, 0 = right, 1 = up, 2 = left, 3 = down, relative to the block rotation.
             liquidOutputDirections = new int[]{ -1 };
             
+            // If true, a full output item is destroyed instead of stopping the recipe, as long as another output still has room.
+            // To only destroy some items, use 'withByproducts' on the recipe instead.
+            dumpExtraItems = false;
+            
             /// Adding a recipe
             // This is the new way to add a recipe, it is recommended over manipulating the recipes list directly.
             addRecipe(
@@ -67,6 +71,8 @@ public class ExampleBlocks {
                     // If true, the crafter will output a random item from the output list, like a Separator/Disassembler.
                     // Only support items, all other output types will be forbidden and will throw an error if defined.
                     .isRandomOutput(false)
+                    // Output items that never stop the recipe: once the block is full of one of them, the excess is destroyed.
+                    .withByproducts()
                     // If false, the recipe will need to be researched to unlock. Useful for recipes that needs items unlocked later in your progression.
                     .isUnlocked(false)
                     // If true, the recipe will always be unlocked, even after a research tree reset.
