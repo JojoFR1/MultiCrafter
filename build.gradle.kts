@@ -12,7 +12,7 @@ version = "1.5.4"
 // - v<number>: depend on a specific version
 val mindustryVersion = "v160"
 // Mindustry game version used by the run task.
-val mindustryGameVersion = "v160.7"
+val mindustryGameVersion = "v160.9"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_17
