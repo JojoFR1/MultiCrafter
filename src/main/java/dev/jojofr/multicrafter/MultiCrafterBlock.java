@@ -677,8 +677,6 @@ public class MultiCrafterBlock extends Block {
             
             progress = 0f;
             if (showEffect) changeRecipeEffect.at(x, y, block.size, block);
-            
-            Vars.ui.hudfrag.blockfrag.rebuild();
         }
         
         @Override
@@ -831,6 +829,12 @@ public class MultiCrafterBlock extends Block {
         
         @Override
         public void displayBars(Table table) {
+            Recipe shownRecipe = currentRecipe;
+            table.update(() -> {
+                if (currentRecipe == shownRecipe) return;
+                table.clearChildren();
+                displayBars(table);
+            });
             if (currentRecipe == null) return;
             
             var liquidBarPos = barMap.get("liquid");
