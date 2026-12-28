@@ -19,6 +19,7 @@ import arc.struct.Seq;
 import arc.util.*;
 import arc.util.io.Reads;
 import arc.util.io.Writes;
+import dev.jojofr.multicrafter.type.IOEntry;
 import dev.jojofr.multicrafter.type.JsonRecipe;
 import dev.jojofr.multicrafter.type.menu.MenuType;
 import dev.jojofr.multicrafter.type.menu.MenuTypes;
@@ -235,8 +236,10 @@ public class MultiCrafterBlock extends Block {
         }
         
         if (consumePower) {
-            consume(new ConsumePowerDynamic(build ->
-                ((MultiCrafterBuild) build).currentRecipe == null ? 0f : ((MultiCrafterBuild) build).currentRecipe.input.power) {
+            consume(new ConsumePowerDynamic(build -> {
+                MultiCrafterBuild crafter = (MultiCrafterBuild) build;
+                return crafter.currentRecipe == null || !crafter.shouldConsume() ? 0f : crafter.currentRecipe.input.power;
+            }) {
                 @Override
                 public float efficiency(Building build) {
                     MultiCrafterBuild multiCrafterBuild = (MultiCrafterBuild) build;
@@ -463,19 +466,30 @@ public class MultiCrafterBlock extends Block {
         
         @Override
         public boolean shouldConsume() {
-            if (currentRecipe == null) return false;
-            
-            for (ItemStack item : currentRecipe.output.getItems()) {
-                if (items.get(item.item) + item.amount > itemCapacity) {
-                    return false;
-                }
-            }
-            
-            if (currentRecipe.input.hasHeat() && currentRecipe.input.heat > 0f && heat <= 0f) {
-                return false;
-            }
+            if (currentRecipe == null || !hasOutputSpace()) return false;
+            if (currentRecipe.input.hasHeat() && heat <= 0f) return false;
             
             return enabled;
+        }
+        
+        /** @return whether the current recipe has room for the outputs of one more craft. */
+        public boolean hasOutputSpace() {
+            IOEntry output = currentRecipe.output;
+            if (output.hasPayloads() && payloadOutput.any()) return false;
+            
+            for (ItemStack stack : output.getItems()) {
+                int amount = currentRecipe.randomOutput ? 1 : stack.amount;
+                if (items.get(stack.item) + amount > itemCapacity) return false;
+            }
+            
+            if (!output.hasLiquids() || ignoreLiquidFullness) return true;
+            
+            boolean hasLiquidSpace = false;
+            for (LiquidStack stack : output.getLiquids()) {
+                if (liquids.get(stack.liquid) < liquidCapacity - 0.001f) hasLiquidSpace = true;
+                else if (!dumpExtraLiquid) return false;
+            }
+            return hasLiquidSpace;
         }
         
         @Override
