@@ -317,6 +317,8 @@ public class MultiCrafterBlock extends Block {
         
         @Override
         public void created() {
+            if (currentRecipe != null) return;
+            
             this.currentRecipeIndex = 0;
             this.currentRecipe = recipes.get(0);
             
@@ -667,7 +669,8 @@ public class MultiCrafterBlock extends Block {
         
         protected void setCurrentRecipe(int index) { setCurrentRecipe(index, true); }
         protected void setCurrentRecipe(int index, boolean showEffect) {
-            if (index == currentRecipeIndex) return;
+            if (index < 0 || index >= recipes.size) return;
+            if (index == currentRecipeIndex && currentRecipe != null) return;
             
             currentRecipeIndex = index;
             setCurrentRecipe(recipes.get(index), showEffect);
@@ -922,7 +925,10 @@ public class MultiCrafterBlock extends Block {
                     block.name, tile.x, tile.y, index, recipes.size);
                 index = Mathf.clamp(index, 0, recipes.size - 1);
             }
+            
+            float savedProgress = progress;
             setCurrentRecipe(index, false);
+            progress = savedProgress;
         }
         
         @Override

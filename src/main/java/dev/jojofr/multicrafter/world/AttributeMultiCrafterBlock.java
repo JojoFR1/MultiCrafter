@@ -92,6 +92,8 @@ public class AttributeMultiCrafterBlock extends MultiCrafterBlock {
 
         @Override
         public void pickedUp() {
+            super.pickedUp();
+            
             attrsum = 0f;
             warmup = 0f;
         }
