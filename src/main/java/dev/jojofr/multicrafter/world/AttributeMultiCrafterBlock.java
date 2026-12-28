@@ -1,6 +1,7 @@
 package dev.jojofr.multicrafter.world;
 
 import arc.Core;
+import arc.util.Nullable;
 import dev.jojofr.multicrafter.MultiCrafterBlock;
 import dev.jojofr.multicrafter.type.Recipe;
 import mindustry.game.Team;
@@ -22,6 +23,15 @@ public class AttributeMultiCrafterBlock extends MultiCrafterBlock {
     public boolean scaleLiquidConsumption = false;
     
     public AttributeMultiCrafterBlock(String name) { super(name); }
+    
+    /** @return the attribute of the recipe, or the one of this block if the recipe does not override it. */
+    public Attribute attributeOf(@Nullable Recipe recipe) { return recipe == null || recipe.attribute == null ? attribute : recipe.attribute; }
+    /** @return the base efficiency of the recipe, or the one of this block if the recipe does not override it. */
+    public float baseEfficiencyOf(@Nullable Recipe recipe) { return recipe == null || Float.isNaN(recipe.baseEfficiency) ? baseEfficiency : recipe.baseEfficiency; }
+    /** @return the boost scale of the recipe, or the one of this block if the recipe does not override it. */
+    public float boostScaleOf(@Nullable Recipe recipe) { return recipe == null || Float.isNaN(recipe.boostScale) ? boostScale : recipe.boostScale; }
+    /** @return the max boost of the recipe, or the one of this block if the recipe does not override it. */
+    public float maxBoostOf(@Nullable Recipe recipe) { return recipe == null || Float.isNaN(recipe.maxBoost) ? maxBoost : recipe.maxBoost; }
     
     @Override
     public void drawPlace(int x, int y, int rotation, boolean valid) {
@@ -59,12 +69,6 @@ public class AttributeMultiCrafterBlock extends MultiCrafterBlock {
     }
     
     public class AttributeMultiCrafterBuild extends MultiCrafterBuild {
-        private Attribute currentAttribute = attribute;
-        private float currentBaseEfficiency = baseEfficiency;
-        private float currentBoostScale = boostScale;
-        private float currentMaxBoost = maxBoost;
-        private float currentMinEfficiency = minEfficiency;
-
         public float attrsum;
         
         @Override
@@ -73,7 +77,7 @@ public class AttributeMultiCrafterBlock extends MultiCrafterBlock {
         }
         
         public float efficiencyMultiplier() {
-            return currentBaseEfficiency + Math.min(currentMaxBoost, currentBoostScale * attrsum) + currentAttribute.env();
+            return baseEfficiencyOf(currentRecipe) + Math.min(maxBoostOf(currentRecipe), boostScaleOf(currentRecipe) * attrsum) + attributeOf(currentRecipe).env();
         }
         
         @Override
@@ -95,21 +99,13 @@ public class AttributeMultiCrafterBlock extends MultiCrafterBlock {
         @Override
         public void onProximityUpdate() {
             super.onProximityUpdate();
-            
-            attrsum = sumAttribute(currentAttribute, tile.x, tile.y);
+            attrsum = sumAttribute(attributeOf(currentRecipe), tile.x, tile.y);
         }
         
         @Override
         protected void setCurrentRecipe(Recipe recipe, boolean showEffect) {
             super.setCurrentRecipe(recipe, showEffect);
-            
-            currentAttribute = recipe.attribute != null ? recipe.attribute : attribute;
-            currentBaseEfficiency = !Float.isNaN(recipe.baseEfficiency) ? recipe.baseEfficiency : baseEfficiency;
-            currentBoostScale = !Float.isNaN(recipe.boostScale) ? recipe.boostScale : boostScale;
-            currentMaxBoost = !Float.isNaN(recipe.maxBoost) ? recipe.maxBoost : maxBoost;
-            currentMinEfficiency = !Float.isNaN(recipe.minEfficiency) ? recipe.minEfficiency : minEfficiency;
-            
-            attrsum = sumAttribute(currentAttribute, tile.x, tile.y);
+            attrsum = sumAttribute(attributeOf(recipe), tile.x, tile.y);
         }
     }
     

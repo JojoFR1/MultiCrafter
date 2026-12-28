@@ -74,11 +74,9 @@ public enum MenuTypes implements MenuType {
                 if (block.hasAttribute() && recipe.attribute != null && block instanceof AttributeMultiCrafterBlock attributeBlock) {
                     Table attributeTable = new Table();
                     
-                    float baseEfficiency = !Float.isNaN(recipe.baseEfficiency) ? recipe.baseEfficiency : attributeBlock.baseEfficiency;
-                    attributeTable.add("[lightgray] " + (baseEfficiency <= 0.0001f ? Stat.tiles : Stat.affinities).localized() + ": []");
+                    attributeTable.add("[lightgray] " + (attributeBlock.baseEfficiencyOf(recipe) <= 0.0001f ? Stat.tiles : Stat.affinities).localized() + ": []");
                     
-                    float boostScale = !Float.isNaN(recipe.boostScale) ? recipe.boostScale : attributeBlock.boostScale;
-                    StatValue statValue = StatValues.blocks(recipe.attribute, block.floating, boostScale * block.size * block.size, !attributeBlock.displayEfficiency);
+                    StatValue statValue = StatValues.blocks(recipe.attribute, block.floating, attributeBlock.boostScaleOf(recipe) * block.size * block.size, !attributeBlock.displayEfficiency);
                     statValue.display(attributeTable);
                     
                     buttonContent.row();
