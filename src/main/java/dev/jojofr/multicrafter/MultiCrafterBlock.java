@@ -381,35 +381,15 @@ public class MultiCrafterBlock extends Block {
         }
         
         public void craft() {
-            Item randomItem = null;
-            if (currentRecipe.randomOutput) {
-                int sum = 0;
-                for (ItemStack item : currentRecipe.output.getItems()) sum += item.amount;
-                
-                int i = Mathf.randomSeed(seed++, 0, sum - 1);
-                int count = 0;
-                
-                for (ItemStack stack : currentRecipe.output.getItems()) {
-                    if (i >= count && i < count + stack.amount) {
-                        randomItem = stack.item;
-                        break;
-                    }
-                    count += stack.amount;
-                }
-            }
-            
             consume();
             
-            if (randomItem != null && items.get(randomItem) < itemCapacity) {
-                offload(randomItem);
-                return;
-            }
-            
-            
-            for (ItemStack output : currentRecipe.output.getItems()) {
-                for (int i = 0; i < output.amount; i++) {
-                    offload(output.item);
-                }
+            if (currentRecipe.randomOutput) {
+                Item item = randomOutputItem();
+                if (item != null && items.get(item) < itemCapacity) offload(item);
+            } else {
+                for (ItemStack output : currentRecipe.output.getItems())
+                    for (int i = 0; i < output.amount; i++)
+                        offload(output.item);
             }
             
             if (currentRecipe.output.hasPayloads())
@@ -422,6 +402,19 @@ public class MultiCrafterBlock extends Block {
             }
             
             progress %= 1f;
+        }
+        
+        protected @Nullable Item randomOutputItem() {
+            int sum = 0;
+            for (ItemStack item : currentRecipe.output.getItems()) sum += item.amount;
+            if (sum <= 0) return null;
+            
+            int roll = Mathf.randomSeed(seed++, 0, sum - 1);
+            for (ItemStack stack : currentRecipe.output.getItems()) {
+                roll -= stack.amount;
+                if (roll < 0) return stack.item;
+            }
+            return null;
         }
         
         public void dumpOutputs() {
