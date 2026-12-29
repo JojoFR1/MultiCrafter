@@ -5,6 +5,8 @@ type: MultiCrafter
 size: 2
 itemCapacity: 15
 
+menu: icons
+
 # The library specific variables
 jsonRecipes: [ # /!\ 'recipes' won't work as it is only for internal and Java mod use.
     # One recipe = one JSON object (with the braces {})
@@ -37,6 +39,18 @@ jsonRecipes: [ # /!\ 'recipes' won't work as it is only for internal and Java mo
             requirements: ["titanium/500", "plastanium/50"]
             objectives: ["silicon", "duo"]
         }
+    }
+    {
+        name: third-basic
+        input: {
+            items: ["titanium/2"]
+            liquids: ["water/10"]
+        }
+        output: {
+            items: ["silicon/4"]
+        }
+        craftTime: 300  # =  seconds
+        alwaysUnlocked: true
     }
 ]
 

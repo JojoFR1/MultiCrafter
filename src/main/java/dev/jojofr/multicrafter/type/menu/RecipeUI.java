@@ -2,14 +2,19 @@ package dev.jojofr.multicrafter.type.menu;
 
 import arc.Core;
 import arc.func.Cons;
+import arc.graphics.Color;
 import arc.scene.Element;
 import arc.scene.ui.Button;
+import arc.scene.ui.Image;
 import arc.scene.ui.ScrollPane;
 import arc.scene.ui.Tooltip;
 import arc.scene.ui.layout.Table;
+import arc.struct.Seq;
+import arc.util.Scaling;
 import dev.jojofr.multicrafter.MultiCrafterBlock;
 import dev.jojofr.multicrafter.type.Recipe;
 import mindustry.gen.Icon;
+import mindustry.graphics.Pal;
 import mindustry.ui.Styles;
 
 /** Shared pieces for the recipes menus. */
@@ -32,6 +37,46 @@ final class RecipeUI {
         button.clicked(() -> build.configure(index));
         button.update(() -> button.setChecked(build.currentRecipe == recipe));
         return button;
+    }
+    
+    /** Adds the resources next to each other, with their icon and amount. */
+    static void addResource(Table table, Seq<Resource> resources) {
+        for (Resource resource : resources) {
+            Image icon = new Image(resource.icon).setScaling(Scaling.fit);
+            icon.setColor(resource.color);
+            table.stack(
+                icon,
+                new Table(text -> text.bottom().left().add(resource.amount).style(Styles.outlineLabel).fontScale(0.85f))
+            ).size(28f).padRight(6f);
+        }
+    }
+    
+    /** Shows a whole recipe while the mouse is over a button, or while it is held on mobile. */
+    static final class RecipeTooltip extends Tooltip {
+        private final Recipe recipe;
+        
+        RecipeTooltip(Recipe recipe) {
+            super(container -> {});
+            this.recipe = recipe;
+            this.allowMobile = true;
+        }
+        
+        @Override
+        public void show(Element element, float x, float y) {
+            if (!container.hasChildren()) build();
+            super.show(element, x, y);
+        }
+        
+        private void build() {
+            container.background(Styles.black8).margin(8f);
+            container.add(recipe.localizedName).color(Pal.accent).left().row();
+            container.table(line -> {
+                addResource(line, Resource.of(recipe, recipe.input));
+                line.image(Icon.rightSmall).padRight(6f);
+                addResource(line, Resource.of(recipe, recipe.output));
+                line.add(Resource.format(recipe.craftTime / 60f) + " " + Core.bundle.get("unit.seconds")).color(Color.lightGray).padLeft(6f);
+            }).left().padTop(4f);
+        }
     }
     
     /** Adds the buttons of the recipes in a pane that scrolls once it is too high, and shows the selected recipe. */
