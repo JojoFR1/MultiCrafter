@@ -668,15 +668,14 @@ public class MultiCrafterBlock extends Block {
             
             // Draw payload input conveyors
             if (currentRecipe != null && currentRecipe.hasPayloads()) {
-                for (int i = 0; i < 4; i++) {
-                    if (blends(i) && i != rotation) {
-                        if (currentRecipe.input.hasPayloads()) Draw.rect(inRegion, x, y, (i * 90) - 180);
-                        if (currentRecipe.output.hasPayloads()) Draw.rect(outRegion, x, y, (i * 90) - 180);
+                if (currentRecipe.input.hasPayloads()) {
+                    for (int i = 0; i < 4; i++) {
+                        if (blends(i) && i != rotation) Draw.rect(inRegion, x, y, (i * 90) - 180);
                     }
                 }
-                Draw.z(Layer.blockOver);
+                if (currentRecipe.output.hasPayloads()) Draw.rect(outRegion, x, y, rotdeg());
                 
-                payRotation = rotdeg();
+                Draw.z(Layer.blockOver);
                 drawPayload();
                 
                 Draw.z(Layer.blockOver + 0.1f);
