@@ -91,6 +91,7 @@ public class MultiCrafterBlock extends Block {
     public String regionSuffix = "";
     public TextureRegion topRegion, outRegion, inRegion;
     
+    public boolean hasHeat = false;
     public boolean hasRandomOutputRecipes = false;
     
     public DrawBlock drawer = new DrawDefault();
@@ -158,6 +159,7 @@ public class MultiCrafterBlock extends Block {
             if (!outputsPayload && recipe.output.hasPayloads()) outputsPayload = true;
             if (!commandable && recipe.output.hasPayloadsUnit()) commandable = true;
             
+            if (!hasHeat && recipe.input.hasHeat()) hasHeat = true;
             if (!hasRandomOutputRecipes && recipe.randomOutput) hasRandomOutputRecipes = true;
             
             drawArrow = rotate = rotate || (recipe.output.hasHeat() || recipe.output.hasPayloads());
@@ -342,10 +344,7 @@ public class MultiCrafterBlock extends Block {
         
         @Override
         public void updateTile() {
-            if (autoSelectRecipe && (efficiency <= 0f || progress <= 0f)) {
-                Recipe autoRecipe = currentAutoRecipe();
-                if (autoRecipe != null && autoRecipe != currentRecipe) setCurrentRecipe(autoRecipe, true);
-            }
+            if (autoSelectRecipe && (efficiency <= 0f || progress <= 0f)) updateAutoRecipe();
             
             if (payload != null) {
                 if (payloadOutgoing) moveOutPayload();
@@ -359,7 +358,7 @@ public class MultiCrafterBlock extends Block {
             
             if (currentRecipe == null) return;
             
-            if (currentRecipe.input.hasHeat()) heat = calculateHeat(sideHeat);
+            if (currentRecipe.input.hasHeat() || (autoSelectRecipe && hasHeat)) heat = calculateHeat(sideHeat);
             else heat = Mathf.approachDelta(heat, 0f, currentRecipe.warmupRate * delta());
             
             if (currentRecipe.output.hasHeat()) outputHeat = Mathf.approachDelta(outputHeat, currentRecipe.output.heat * efficiency, currentRecipe.warmupRate * delta());
@@ -385,6 +384,7 @@ public class MultiCrafterBlock extends Block {
             totalProgress += warmup * Time.delta;
             if (progress >= 1f) {
                 craft();
+                if (autoSelectRecipe) updateAutoRecipe();
             }
             
             dumpOutputs();
@@ -543,6 +543,14 @@ public class MultiCrafterBlock extends Block {
             super.onDestroyed();
         }
         
+        protected void updateAutoRecipe() {
+            Recipe best = currentAutoRecipe();
+            if (best == null || best == currentRecipe) return;
+            if (efficiency > 0f && best.weight <= currentRecipe.weight) return;
+            
+            setCurrentRecipe(recipes.indexOf(best), true);
+        }
+        
         public Recipe currentAutoRecipe() {
             Recipe bestRecipe = null;
             float bestWeight = Float.NEGATIVE_INFINITY;
@@ -559,6 +567,7 @@ public class MultiCrafterBlock extends Block {
                 
                 if (recipe.input.hasPower() && power.status < 0.99f) continue;
                 if (recipe.input.hasHeat() && heat < recipe.input.heat) continue;
+                if (recipe.input.hasPayloads() && !payloadInput.contains(recipe.input.getPayloads())) continue;
                 
                 if (recipe.weight > bestWeight) {
                     bestRecipe = recipe;
