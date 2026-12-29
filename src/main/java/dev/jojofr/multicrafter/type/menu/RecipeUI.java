@@ -51,9 +51,9 @@ final class RecipeUI {
             Image icon = new Image(resource.icon).setScaling(Scaling.fit);
             icon.setColor(resource.color);
             table.stack(
-                icon,
+                new Table(image -> image.left().add(icon).size(28f)),
                 new Table(text -> text.bottom().left().add(resource.amount).style(Styles.outlineLabel).fontScale(0.85f))
-            ).size(28f).padRight(6f);
+            ).height(28f).padRight(6f);
         }
     }
     

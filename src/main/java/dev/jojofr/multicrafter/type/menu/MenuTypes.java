@@ -48,7 +48,6 @@ public enum MenuTypes implements MenuType {
     /** @return the menu with this name, or {@code null} if not found. */
     public static @Nullable MenuTypes find(String name) {
         for (MenuTypes type : values()) if (type.name.equals(name)) return type;
-        Log.warn("Menu type @ not found", name);
         return null;
     }
     

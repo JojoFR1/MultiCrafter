@@ -36,7 +36,7 @@ final class CardMenu {
         card.table(line -> {
             line.add(recipe.input.buildTable(false, false, recipe.craftTime)).growX().right();
             line.image(Icon.right).pad(4f);
-            line.add(recipe.output.buildTable(false, false, recipe.craftTime)).growX().left();
+            line.add(recipe.output.buildTable(false, false, recipe.craftTime, recipe.randomOutput)).growX().left();
         }).growX();
         
         if (recipe.attribute != null && block instanceof AttributeMultiCrafterBlock attributeBlock) {

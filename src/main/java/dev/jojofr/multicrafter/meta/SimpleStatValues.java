@@ -11,6 +11,7 @@ import arc.struct.Seq;
 import arc.util.Nullable;
 import arc.util.Scaling;
 import arc.util.Strings;
+import dev.jojofr.multicrafter.MultiCrafterMod;
 import mindustry.core.UI;
 import mindustry.ctype.UnlockableContent;
 import mindustry.gen.Icon;
@@ -75,7 +76,7 @@ public class SimpleStatValues {
     
     public static StatValue heat(float amount) {
         return table ->  {
-            Stack stack = simpleStack(Icon.waves, formatAmount(amount), new Color(1f, 0.22f, 0.22f, 0.8f));
+            Stack stack = simpleStack(Icon.waves, formatAmount(amount), MultiCrafterMod.HEAT_COLOR);
             stack.addListener(Tooltip.Tooltips.getInstance().create("@bar.heat", mobile));
             
             table.add(stack).padRight(4f);

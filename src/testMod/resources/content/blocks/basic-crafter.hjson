@@ -5,15 +5,14 @@ type: MultiCrafter
 size: 2
 itemCapacity: 15
 
-menu: icons
-
 # The library specific variables
 jsonRecipes: [ # /!\ 'recipes' won't work as it is only for internal and Java mod use.
     # One recipe = one JSON object (with the braces {})
     {
         name: first-basic
         input: {
-            items: ["graphite/10"]
+            items: ["coal/1", "sand/2"]
+            power: 0.333
         }
         output: {
             items: ["silicon/1"]
@@ -47,7 +46,8 @@ jsonRecipes: [ # /!\ 'recipes' won't work as it is only for internal and Java mo
             liquids: ["water/10"]
         }
         output: {
-            items: ["silicon/4"]
+            items: ["silicon/4"],
+            heat: 10
         }
         craftTime: 300  # =  seconds
         alwaysUnlocked: true

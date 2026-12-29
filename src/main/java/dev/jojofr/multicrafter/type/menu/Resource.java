@@ -6,6 +6,7 @@ import arc.graphics.g2d.TextureRegion;
 import arc.struct.Seq;
 import arc.util.Nullable;
 import arc.util.Strings;
+import dev.jojofr.multicrafter.MultiCrafterMod;
 import dev.jojofr.multicrafter.type.IOEntry;
 import dev.jojofr.multicrafter.type.Recipe;
 import mindustry.core.UI;
@@ -46,7 +47,7 @@ final class Resource {
             for (ItemStack stack : entry.getItems()) total += stack.amount;
             for (ItemStack stack : entry.getItems()) {
                 float chance = stack.amount / total;
-                resources.add(new Resource(stack.item.uiIcon, stack.item.color, stack.item.localizedName,
+                resources.add(new Resource(stack.item.uiIcon, Color.white, stack.item.localizedName,
                     format(chance * 100f) + "%", perSecond(chance * craftsPerSecond), stack.item));
             }
             return resources;
@@ -56,7 +57,7 @@ final class Resource {
         for (var stack : entry.getLiquids()) resources.add(of(stack.liquid, stack.amount * recipe.craftTime, craftsPerSecond));
         for (var stack : entry.getPayloads()) resources.add(of(stack.item, stack.amount, craftsPerSecond));
         if (entry.hasPower()) resources.add(new Resource(Icon.power.getRegion(), Pal.power, Core.bundle.get("bar.power"), format(entry.power * recipe.craftTime), perSecond(entry.power * 60f), null));
-        if (entry.hasHeat()) resources.add(new Resource(Icon.waves.getRegion(), Pal.heal, Core.bundle.get("bar.heat"), format(entry.heat), "", null));
+        if (entry.hasHeat()) resources.add(new Resource(Icon.waves.getRegion(), MultiCrafterMod.HEAT_COLOR, Core.bundle.get("bar.heat"), format(entry.heat), "", null));
         return  resources;
     }
     
