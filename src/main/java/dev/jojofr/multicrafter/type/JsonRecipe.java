@@ -90,7 +90,7 @@ public class JsonRecipe {
         
         recipe.weight = this.weight;
         
-        if (recipe.localizedName != null && !Core.bundle.has(recipe.getContentTypeName() + "." + recipe.name + ".name"))
+        if (this.localizedName != null && !Core.bundle.has(recipe.getContentTypeName() + "." + recipe.name + ".name"))
             recipe.localizedName = this.localizedName;
         recipe.craftEffect = this.craftEffect;
         recipe.updateEffect = this.updateEffect;
