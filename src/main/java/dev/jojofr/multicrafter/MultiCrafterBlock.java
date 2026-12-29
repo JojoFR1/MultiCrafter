@@ -61,6 +61,9 @@ import mindustry.world.meta.StatValues;
 // TODO improve the selection menu
 // TODO multiple liquids outputs is weird, if a pipe goes empty any fluid can be outputted
 public class MultiCrafterBlock extends Block {
+    /** Shared by every crafter whose block has no payload recipes. Must stay empty. */
+    private static final PayloadSeq NO_PAYLOADS = new PayloadSeq();
+    
     /** <code>public</code> for backwards compatibility, but should not be used directly. Use {@link #addRecipe(Recipe, Recipe...)} instead. */
     public transient Seq<Recipe> recipes = new Seq<>();
     /** Internal use only, for JSON parsing. Use {@link #recipes} or {@link #addRecipe(Recipe, Recipe...)} instead. */
@@ -314,8 +317,8 @@ public class MultiCrafterBlock extends Block {
         public float[] sideHeat = new float[4];
         
         public @Nullable Payload payload;
-        public PayloadSeq payloadInput = new PayloadSeq();
-        public PayloadSeq payloadOutput = new PayloadSeq();
+        public PayloadSeq payloadInput = acceptsPayload || outputsPayload ? new PayloadSeq() : NO_PAYLOADS;
+        public PayloadSeq payloadOutput = acceptsPayload || outputsPayload ? new PayloadSeq() : NO_PAYLOADS;
         public @Nullable Vec2 commandPos;
         public boolean payloadOutgoing;
         
@@ -945,6 +948,11 @@ public class MultiCrafterBlock extends Block {
                 payload = Payload.read(read);
                 payloadInput.read(read);
                 payloadOutput.read(read);
+                if (payloadInput == NO_PAYLOADS) {
+                    // The save can still have payloads if the modder removed the last payload recipe.
+                    NO_PAYLOADS.clear();
+                    payload = null;
+                }
                 payloadOutgoing = read.bool();
                 payVector.set(read.f(), read.f());
                 payRotation = read.f();
