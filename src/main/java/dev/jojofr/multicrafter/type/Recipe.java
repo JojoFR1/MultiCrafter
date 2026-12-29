@@ -2,9 +2,11 @@ package dev.jojofr.multicrafter.type;
 
 import arc.Core;
 import arc.func.Cons;
+import arc.graphics.g2d.TextureRegion;
 import arc.math.Interp;
 import arc.scene.ui.layout.Cell;
 import arc.scene.ui.layout.Table;
+import arc.struct.Seq;
 import arc.util.Time;
 import dev.jojofr.multicrafter.MultiCrafterBlock;
 import dev.jojofr.multicrafter.world.AttributeMultiCrafterBlock;
@@ -17,6 +19,9 @@ import mindustry.gen.Icon;
 import mindustry.gen.Tex;
 import mindustry.graphics.Pal;
 import mindustry.type.Item;
+import mindustry.type.ItemStack;
+import mindustry.type.LiquidStack;
+import mindustry.type.PayloadStack;
 import mindustry.ui.Bar;
 import mindustry.world.draw.DrawBlock;
 import mindustry.world.draw.DrawDefault;
@@ -106,14 +111,25 @@ public class Recipe extends UnlockableContent {
     public Recipe(String name, Cons<IOEntry> input, Cons<IOEntry> output, float craftTime) {
         super(name);
         
-        this.localizedName = Core.bundle.get(getContentTypeName() + "." + this.name + ".name", this.name);
-        this.description = Core.bundle.getOrNull(getContentTypeName() + "." + this.name + ".description");
-        this.details = Core.bundle.getOrNull(getContentTypeName() + "." + this.name + ".details");
-        this.credit = Core.bundle.getOrNull(getContentTypeName() + "." + this.name + ".credit");
-        
         this.input = configure(input).removeDuplicate(name);
         this.output = configure(output).removeDuplicate(name);
         this.craftTime = craftTime;
+        
+        this.localizedName = Core.bundle.get(getContentTypeName() + "." + this.name + ".name", defaultName());
+        this.description = Core.bundle.getOrNull(getContentTypeName() + "." + this.name + ".description");
+        this.details = Core.bundle.getOrNull(getContentTypeName() + "." + this.name + ".details");
+        this.credit = Core.bundle.getOrNull(getContentTypeName() + "." + this.name + ".credit");
+    }
+    
+    private String defaultName() {
+        Seq<String> names = new Seq<>();
+        for (ItemStack stack : output.getItems()) names.add(stack.item.localizedName);
+        for (LiquidStack stack : output.getLiquids()) names.add(stack.liquid.localizedName);
+        for (PayloadStack stack : output.getPayloads()) names.add(stack.item.localizedName);
+        if (output.hasPower()) names.add(Core.bundle.get("bar.power"));
+        if (output.hasHeat()) names.add(Core.bundle.get("bar.heat"));
+        
+        return names.isEmpty() ? this.name : names.toString(" + ");
     }
     
     private static IOEntry configure(Cons<IOEntry> configurator) {
@@ -157,6 +173,17 @@ public class Recipe extends UnlockableContent {
             table.add(buildTable(null, false, perSecond)).pad(4f).grow();
             table.defaults().grow();
         });
+    }
+    
+    /** @return the icon of this recipe if found, or the icon of its first output. */
+    public TextureRegion displayIcon() {
+        if (uiIcon != null && uiIcon.found()) return uiIcon;
+        
+        IOEntry entry = output.isEmpty() ? input : output;
+        if (entry.hasItems()) return entry.items[0].item.uiIcon;
+        if (entry.hasLiquids()) return entry.liquids[0].liquid.uiIcon;
+        if (entry.hasPayloads()) return entry.payloads.first().item.uiIcon;
+        return (entry.hasPower() ? Icon.power : entry.hasHeat() ? Icon.waves : Icon.none).getRegion();
     }
     
     /**

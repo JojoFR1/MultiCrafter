@@ -1,5 +1,6 @@
 package dev.jojofr.multicrafter.type;
 
+import arc.Core;
 import arc.util.Log;
 import arc.util.Nullable;
 import arc.util.serialization.Json;
@@ -26,7 +27,8 @@ import mindustry.world.meta.Attribute;
 @SuppressWarnings("DeprecatedIsStillUsed")
 public class JsonRecipe {
     public String name = "empty-recipe";
-    public String localizedName = "Empty Recipe";
+    /** If {@code null}, the recipe is named after its output. */
+    @Nullable public String localizedName = null;
     
     public IOEntry input = new IOEntry(), output = new IOEntry();
     public float weight = 1f;
@@ -88,7 +90,7 @@ public class JsonRecipe {
         
         recipe.weight = this.weight;
         
-        if (recipe.localizedName == null || recipe.localizedName.isEmpty() || recipe.localizedName.equals(recipe.name))
+        if (recipe.localizedName != null && !Core.bundle.has(recipe.getContentTypeName() + "." + recipe.name + ".name"))
             recipe.localizedName = this.localizedName;
         recipe.craftEffect = this.craftEffect;
         recipe.updateEffect = this.updateEffect;

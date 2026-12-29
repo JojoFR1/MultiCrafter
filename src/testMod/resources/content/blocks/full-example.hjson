@@ -79,7 +79,7 @@ jsonRecipes: [
     {
         # The internal name of the recipe. Make sure to use a unique name.
         name: empty-recipe
-        # The name displayed in-game instead of the internal name (above). It is recommended to use bundles for localization.
+        # The name displayed in-game. If not defined, the recipe is named after its outputs. It is recommended to use bundles for localization.
         # For bundles: "recipe.name.key=value", key can be: 'name', 'description', 'details' or 'credit'.
         localizedName: "Empty Recipe"
 

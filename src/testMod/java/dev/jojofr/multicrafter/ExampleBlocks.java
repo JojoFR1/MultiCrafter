@@ -53,7 +53,7 @@ public class ExampleBlocks {
                     in -> in.withItems().withLiquids().withPower(0).withHeat(0).withPayloads(),
                     out -> out.withItems().withLiquids().withPower(0).withHeat(0).withPayloads(),
                     80f
-                )   // The name displayed in-game instead of the internal name. It is recommended to use bundles for localization.
+                )   // The name displayed in-game. If not defined, the recipe is named after its outputs. It is recommended to use bundles for localization.
                     // For bundles: "recipe.name.key=value", key can be: 'name', 'description', 'details' or 'credit'.
                     .withLocalizedName("Example Recipe")
                     // When 'autoSelectRecipe' is true, this weight will influence which recipe will be selected in case of multiple valid recipes.
