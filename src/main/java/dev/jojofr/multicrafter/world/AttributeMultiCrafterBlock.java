@@ -33,6 +33,11 @@ public class AttributeMultiCrafterBlock extends MultiCrafterBlock {
     /** @return the max boost of the recipe, or the one of this block if the recipe does not override it. */
     public float maxBoostOf(@Nullable Recipe recipe) { return recipe == null || Float.isNaN(recipe.maxBoost) ? maxBoost : recipe.maxBoost; }
     
+    public float efficiencyAt(@Nullable Recipe recipe, int x, int y) {
+        Attribute attribute = attributeOf(recipe);
+        return baseEfficiencyOf(recipe) + Math.min(maxBoostOf(recipe), boostScaleOf(recipe) * sumAttribute(attribute, x, y)) + attribute.env();
+    }
+    
     @Override
     public void drawPlace(int x, int y, int rotation, boolean valid) {
         super.drawPlace(x, y, rotation, valid);
@@ -40,7 +45,7 @@ public class AttributeMultiCrafterBlock extends MultiCrafterBlock {
         if (!displayEfficiency) return;
         
         drawPlaceText(Core.bundle.format("bar.efficiency",
-            (int) ((baseEfficiency + Math.min(maxBoost, boostScale * sumAttribute(attribute, x, y))) * 100f)), x, y, valid);
+            (int) (efficiencyAt(recipeOf(lastConfig), x, y) * 100f)), x, y, valid);
     }
     
     @Override

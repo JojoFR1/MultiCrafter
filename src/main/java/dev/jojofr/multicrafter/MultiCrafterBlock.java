@@ -178,6 +178,11 @@ public class MultiCrafterBlock extends Block {
         super.init();
     }
     
+    /** @return the recipe that a config (a schematic for example) points to, or the first one if the config is invalid. */
+    public Recipe recipeOf(@Nullable Object config) {
+        return config instanceof Integer index && index >= 0 && index < recipes.size ? recipes.get(index) : recipes.first();
+    }
+    
     public int getLiquidOutputDirection(int index) {
         return liquidOutputDirections != null && index >= 0 && index < liquidOutputDirections.length ? liquidOutputDirections[index] : -1;
     }
@@ -517,6 +522,11 @@ public class MultiCrafterBlock extends Block {
                 else if (!dumpExtraLiquid) return false;
             }
             return hasLiquidSpace || (dumpExtraItems && hasSpace);
+        }
+        
+        @Override
+        public boolean shouldAmbientSound() {
+             return efficiency > 0f;
         }
         
         @Override
