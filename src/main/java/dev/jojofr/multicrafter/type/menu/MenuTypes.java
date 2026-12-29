@@ -26,6 +26,8 @@ public enum MenuTypes implements MenuType {
     DEFAULT_LARGE("defaultLarge", (table, build) -> CardMenu.build(table, build, 4)),
     /** A small grid of icons, one per recipe, with a tooltip showing the recipe when hovered. */
     ICONS("icons", IconMenu::build),
+    /** A list of recipes with their icon, name, and what they produce. */
+    LIST("list", ListMenu::build),
     // TODO
     FULLSCREEN("fullScreen", DEFAULT);
     

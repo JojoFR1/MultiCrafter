@@ -4,10 +4,7 @@ import arc.Core;
 import arc.func.Cons;
 import arc.graphics.Color;
 import arc.scene.Element;
-import arc.scene.ui.Button;
-import arc.scene.ui.Image;
-import arc.scene.ui.ScrollPane;
-import arc.scene.ui.Tooltip;
+import arc.scene.ui.*;
 import arc.scene.ui.layout.Table;
 import arc.struct.Seq;
 import arc.util.Scaling;
@@ -37,6 +34,15 @@ final class RecipeUI {
         button.clicked(() -> build.configure(index));
         button.update(() -> button.setChecked(build.currentRecipe == recipe));
         return button;
+    }
+    
+    /** Adds the icon and name of a recipe. */
+    static void addTitle(Table table, Recipe recipe) {
+        Label name = new Label(recipe.localizedName);
+        name.setEllipsis(true);
+        
+        table.image(recipe.displayIcon()).size(28f).scaling(Scaling.fit).pad(0f, 8f, 0f, 6f);
+        table.add(name).minWidth(0f).growX().left().padRight(8f);
     }
     
     /** Adds the resources next to each other, with their icon and amount. */
