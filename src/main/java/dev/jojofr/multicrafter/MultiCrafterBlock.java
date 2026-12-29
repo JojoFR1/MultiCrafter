@@ -614,36 +614,22 @@ public class MultiCrafterBlock extends Block {
         
         @Override
         public boolean acceptItem(Building source, Item item) {
-            if (autoSelectRecipe) {
-                boolean valid = false;
-                for (Recipe recipe : recipes) {
-                    if (recipe.unlockedNow() && recipe.input.hasItems() && recipe.input.acceptItem(item)) {
-                        valid = true;
-                        break;
-                    }
-                }
-                
-                return valid && items.get(item) < itemCapacity;
-            }
+            if (!hasItems || items.get(item) >= itemCapacity) return false;
+            if (!autoSelectRecipe) return currentRecipe != null && currentRecipe.input.acceptItem(item);
             
-            return currentRecipe != null && currentRecipe.input.hasItems() && currentRecipe.input.acceptItem(item) && items.get(item) < itemCapacity;
+            for (Recipe recipe : recipes)
+                if (recipe.unlockedNow() && recipe.input.acceptItem(item)) return true;
+            return false;
         }
         
         @Override
         public boolean acceptLiquid(Building source, Liquid liquid) {
-            if (autoSelectRecipe) {
-                boolean valid = false;
-                for (Recipe recipe : recipes) {
-                    if (recipe.unlockedNow() && recipe.input.hasLiquids() && recipe.input.acceptLiquid(liquid)) {
-                        valid = true;
-                        break;
-                    }
-                }
-                
-                return valid && liquids.get(liquid) < liquidCapacity;
-            }
+            if (!hasLiquids || liquids.get(liquid) >= liquidCapacity) return false;
+            if (!autoSelectRecipe) return currentRecipe != null && currentRecipe.input.acceptLiquid(liquid);
             
-            return currentRecipe != null && currentRecipe.input.hasLiquids() && currentRecipe.input.acceptLiquid(liquid) && liquids.get(liquid) < liquidCapacity;
+            for (Recipe recipe : recipes)
+                if (recipe.unlockedNow() && recipe.input.hasLiquids() && recipe.input.acceptLiquid(liquid)) return true;
+            return false;
         }
         
         @Override
