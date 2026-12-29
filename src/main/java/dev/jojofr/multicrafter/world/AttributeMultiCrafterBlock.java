@@ -117,5 +117,5 @@ public class AttributeMultiCrafterBlock extends MultiCrafterBlock {
     }
     
     @Override
-    public boolean hasAttribute() { return true; }
+    protected boolean hasAttribute() { return true; }
 }

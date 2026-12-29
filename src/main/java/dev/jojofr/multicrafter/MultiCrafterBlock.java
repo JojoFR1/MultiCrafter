@@ -58,7 +58,6 @@ import mindustry.world.meta.Stat;
 import mindustry.world.meta.StatValue;
 import mindustry.world.meta.StatValues;
 
-// TODO improve the selection menu
 // TODO multiple liquids outputs is weird, if a pipe goes empty any fluid can be outputted
 public class MultiCrafterBlock extends Block {
     /** Shared by every crafter whose block has no payload recipes. Must stay empty. */
@@ -1060,5 +1059,5 @@ public class MultiCrafterBlock extends Block {
         });
     }
     
-    public boolean hasAttribute() { return false; }
+    protected boolean hasAttribute() { return false; }
 }

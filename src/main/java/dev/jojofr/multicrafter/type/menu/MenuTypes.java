@@ -7,6 +7,7 @@ import arc.scene.ui.ScrollPane;
 import arc.scene.ui.Tooltip;
 import arc.scene.ui.layout.Table;
 import arc.util.Log;
+import arc.util.Nullable;
 import dev.jojofr.multicrafter.MultiCrafterBlock;
 import dev.jojofr.multicrafter.type.Recipe;
 import dev.jojofr.multicrafter.world.AttributeMultiCrafterBlock;
@@ -17,94 +18,42 @@ import mindustry.world.meta.Stat;
 import mindustry.world.meta.StatValue;
 import mindustry.world.meta.StatValues;
 
+/** The menus provided by the library.*/
 public enum MenuTypes implements MenuType {
-    DEFAULT("default"),
-    DEFAULT_LARGE("defaultLarge"),
-    FULLSCREEN("fullScreen");
+    /** One card per recipe with everything it uses and makes, in a 2-columns layout. */
+    DEFAULT("default", (table, build) -> CardMenu.build(table, build, 2)),
+    /** One card per recipe with everything it uses and makes, in a 4-columns layout. */
+    DEFAULT_LARGE("defaultLarge", (table, build) -> CardMenu.build(table, build, 4)),
+    // TODO
+    FULLSCREEN("fullScreen", DEFAULT);
     
+    /** Name used in JSON, and to save the choice of the player. */
     public final String name;
+    public final MenuType menu;
     
-    MenuTypes(String name) { this.name = name; }
+    MenuTypes(String name, MenuType menu) {
+        this.name = name;
+        this.menu = menu;
+    }
     
     @Override
     public void build(Table table, MultiCrafterBlock.MultiCrafterBuild build) {
-        switch (this) {
-            case DEFAULT -> buildDefault(table, build);
-            case DEFAULT_LARGE -> buildDefault(table, build, true);
-            // case FULLSCREEN -> new Table();
-        };
+        menu.build(table, build);
     }
     
-    public static MenuTypes get(String blockName, String name) {
+    /** @return the menu with this name, or {@code null} if not found. */
+    public static @Nullable MenuTypes find(String name) {
         for (MenuTypes type : values()) if (type.name.equals(name)) return type;
-        
-        Log.warn("["+blockName+"] MenuType with name '" + name + "' not found, using default.");
-        return DEFAULT;
+        Log.warn("Menu type @ not found", name);
+        return null;
     }
     
-    
-    private void buildDefault(Table table, MultiCrafterBlock.MultiCrafterBuild build) { buildDefault(table, build, false); }
-    private void buildDefault(Table table, MultiCrafterBlock.MultiCrafterBuild build, boolean large) {
-        MultiCrafterBlock block = (MultiCrafterBlock) build.block;
-        int index = 0;
+    /** @return the menu with this name, or {@link #DEFAULT} if not found. */
+    public static MenuTypes get(String blockName, String name) {
+        MenuTypes type = find(name);
+        if (type != null) return type;
         
-        Table buttonTable = new Table();
-        ButtonGroup<Button> buttonGroup = new ButtonGroup<>();
-        buttonGroup.setMinCheckCount(0);
-        buttonGroup.setMaxCheckCount(1);
-        
-        for (Recipe recipe : block.recipes) {
-            Button button = new Button(Styles.clearTogglet);
-            buttonGroup.add(button);
-            Table buttonContent = new Table();
-            
-            Table recipeTable = new Table();
-            if (!recipe.unlockedNow()) {
-                recipeTable.image(Icon.lock).pad(4f).fill().grow();
-                recipeTable.addListener(Tooltip.Tooltips.getInstance().create("@locked", Vars.mobile));
-                
-                buttonContent.add(recipeTable).pad(4f).growX();
-            } else {
-                recipeTable.add(recipe.input.buildTable(false, false, recipe.craftTime)).growX().right().pad(4f);
-                recipeTable.image(Icon.right).padRight(4f).padLeft(4f);
-                recipeTable.add(recipe.output.buildTable(false, false, recipe.craftTime, recipe.randomOutput)).growX().left().pad(4f);
-                
-                buttonContent.add(recipeTable).pad(4f).growX();
-                
-                if (block.hasAttribute() && recipe.attribute != null && block instanceof AttributeMultiCrafterBlock attributeBlock) {
-                    Table attributeTable = new Table();
-                    
-                    attributeTable.add("[lightgray] " + (attributeBlock.baseEfficiencyOf(recipe) <= 0.0001f ? Stat.tiles : Stat.affinities).localized() + ": []");
-                    
-                    StatValue statValue = StatValues.blocks(recipe.attribute, block.floating, attributeBlock.boostScaleOf(recipe) * block.size * block.size, !attributeBlock.displayEfficiency);
-                    statValue.display(attributeTable);
-                    
-                    buttonContent.row();
-                    buttonContent.add(attributeTable).pad(4f).growX();
-                }
-                
-                final int finalIndex = index;
-                button.changed(() -> build.configure(finalIndex));
-                button.setChecked(build.currentRecipeIndex == finalIndex);
-            }
-            button.setDisabled(!recipe.unlockedNow());
-            button.add(buttonContent).pad(4f);
-            
-            buttonTable.add(button).pad(1.5f).grow();
-            if (!large && index % 2 == 1) buttonTable.row();
-            index++;
-        }
-        
-        ScrollPane container = new ScrollPane(buttonTable, Styles.smallPane);
-        container.setScrollingDisabled(true, false);
-        container.setFadeScrollBars(false);
-        
-        table.add(container).growX().maxHeight(300f);
-        
-        table.layout();
-        
-        Element selected = buttonTable.getChildren().get(build.currentRecipeIndex);
-        container.scrollTo(selected.x, selected.y, selected.getWidth(), selected.getHeight(), false, true);
-        container.updateVisualScroll();
+        Log.warn("[@] MenuType with name '@' not found, using default.", blockName, name);
+        return DEFAULT;
     }
 }
