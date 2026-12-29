@@ -63,6 +63,8 @@ import mindustry.world.meta.StatValues;
 public class MultiCrafterBlock extends Block {
     /** Shared by every crafter whose block has no payload recipes. Must stay empty. */
     private static final PayloadSeq NO_PAYLOADS = new PayloadSeq();
+    /** Payload requirements of the recipes that have none. It must stay empty. */
+    private static final Seq<PayloadStack> NO_PAYLOADS_SEQ = new Seq<>(0);
     
     /** <code>public</code> for backwards compatibility, but should not be used directly. Use {@link #addRecipe(Recipe, Recipe...)} instead. */
     public transient Seq<Recipe> recipes = new Seq<>();
@@ -265,7 +267,7 @@ public class MultiCrafterBlock extends Block {
         }
         
         if (consumePayloads) {
-            consume(new ConsumePayloadDynamic((MultiCrafterBuild build) -> build.currentRecipe == null ? new Seq<>() : build.currentRecipe.input.getPayloads()));
+            consume(new ConsumePayloadDynamic((MultiCrafterBuild build) -> build.currentRecipe == null ? NO_PAYLOADS_SEQ : build.currentRecipe.input.getPayloads()));
         }
     }
     
