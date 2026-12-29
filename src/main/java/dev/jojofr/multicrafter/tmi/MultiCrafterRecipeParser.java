@@ -1,5 +1,6 @@
 package dev.jojofr.multicrafter.tmi;
 
+import arc.Core;
 import arc.struct.Seq;
 import dev.jojofr.multicrafter.MultiCrafterBlock;
 import mindustry.type.ItemStack;
@@ -32,7 +33,7 @@ public class MultiCrafterRecipeParser extends RecipeParser<MultiCrafterBlock> {
                 
                 tmiRecipe.setSubInfo(table -> {
                     table.row();
-                    table.add("[scarlet]Locked").pad(4f).row();
+                    table.add("[scarlet]" + Core.bundle.get("locked")).pad(4f).row();
                 });
                 
                 recipes.add(tmiRecipe);

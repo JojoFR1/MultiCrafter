@@ -66,7 +66,7 @@ public class SimpleStatValues {
     
     public static StatValue power(float amount) {
         return table -> {
-            Stack stack = simpleStack(Icon.power, amount, Pal.power);
+            Stack stack = simpleStack(Icon.power, formatRate(amount), Pal.power);
             stack.addListener(Tooltip.Tooltips.getInstance().create("@bar.power", mobile));
             
             table.add(stack).padRight(4f);
@@ -75,7 +75,7 @@ public class SimpleStatValues {
     
     public static StatValue heat(float amount) {
         return table ->  {
-            Stack stack = simpleStack(Icon.waves, amount / 60f, new Color(1f, 0.22f, 0.22f, 0.8f));
+            Stack stack = simpleStack(Icon.waves, formatAmount(amount), new Color(1f, 0.22f, 0.22f, 0.8f));
             stack.addListener(Tooltip.Tooltips.getInstance().create("@bar.heat", mobile));
             
             table.add(stack).padRight(4f);
@@ -109,7 +109,7 @@ public class SimpleStatValues {
         return t;
     }
     
-    public static Table displayItemPercent(UnlockableContent item, int percent, boolean showName) { return displayPayloads(item, percent, showName, true); }
+    public static Table displayItemPercent(UnlockableContent item, int percent, boolean showName) { return displayItemPercent(item, percent, showName, true); }
     public static Table displayItemPercent(UnlockableContent item, int percent, boolean showName, boolean tooltip) {
         Table t = new Table();
         Stack stack = stack(item.uiIcon, 0, item, tooltip);
@@ -140,7 +140,7 @@ public class SimpleStatValues {
             }));
         }
         
-        if (tooltip) withTooltip(stack, content, true);
+        if (tooltip) withTooltip(stack, content, false);
         stack.addListener(Tooltip.Tooltips.getInstance().create(content.localizedName, mobile));
         
         return stack;
@@ -162,22 +162,20 @@ public class SimpleStatValues {
         }));
         
         if (amount != 0f) {
-            float amountPerSecond = amount * 60f;
             stack.add(new Table(t -> {
                 t.left().bottom();
-                if (perSecond) t.add(formatAmount(amountPerSecond) + "/s").name("stack amount").style(Styles.outlineLabel);
-                else t.add(formatAmount(amountPerSecond * (craftTime / 60f))).name("stack amount").style(Styles.outlineLabel);
+                t.add(formatRate(amount)).name("stack amount").style(Styles.outlineLabel);
                 t.pack();
             }));
         }
         
-        if (tooltip) withTooltip(stack, content, true);
+        if (tooltip) withTooltip(stack, content, false);
         stack.addListener(Tooltip.Tooltips.getInstance().create(content.localizedName, mobile));
         
         return stack;
     }
     
-    private static Stack simpleStack(TextureRegionDrawable region, float amount, Color color) {
+    private static Stack simpleStack(TextureRegionDrawable region, String amount, Color color) {
         Stack stack = new Stack();
         
         stack.add(new Table(o -> {
@@ -185,17 +183,17 @@ public class SimpleStatValues {
             o.add(new Image(region)).size(28f).scaling(Scaling.fit).color(color);
         }));
         
-        if(amount != 0f) {
-            float amountPerSecond = amount * 60f;
-            stack.add(new Table(t -> {
-                t.left().bottom();
-                if (perSecond) t.add(formatAmount(amountPerSecond) + "/s").name("stack amount").style(Styles.outlineLabel);
-                else t.add(formatAmount(amountPerSecond * (craftTime / 60f))).name("stack amount").style(Styles.outlineLabel);
-                t.pack();
-            }));
-        }
+        stack.add(new Table(t -> {
+            t.left().bottom();
+            t.add(amount).name("stack amount").style(Styles.outlineLabel);
+            t.pack();
+        }));
         
         return stack;
+    }
+    
+    private static String formatRate(float amount) {
+        return perSecond ? formatAmount(amount * 60f) + "/s" : formatAmount(amount * craftTime);
     }
     
     private static String formatAmount(float amount) {

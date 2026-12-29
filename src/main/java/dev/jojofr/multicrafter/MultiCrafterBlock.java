@@ -1035,7 +1035,7 @@ public class MultiCrafterBlock extends Block {
             // Add a toggle to show in per second or total amount
             table.row();
             boolean perSecond = Core.settings.getBool("multicrafter.show-per-second");
-            table.check(Core.bundle.format("ui.show-per-second"), perSecond, b -> {
+            table.check("@ui.show-per-second", perSecond, b -> {
                 Core.settings.put("multicrafter.show-per-second", b);
                 Vars.ui.content.show(this);
             });

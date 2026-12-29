@@ -8,6 +8,7 @@ import arc.scene.ui.layout.Table;
 import arc.util.Time;
 import dev.jojofr.multicrafter.MultiCrafterBlock;
 import dev.jojofr.multicrafter.world.AttributeMultiCrafterBlock;
+import mindustry.Vars;
 import mindustry.content.Fx;
 import mindustry.ctype.ContentType;
 import mindustry.ctype.UnlockableContent;
@@ -147,10 +148,9 @@ public class Recipe extends UnlockableContent {
         stats.add(Stat.output, table -> {
             table.row();
             boolean perSecond = Core.settings.getBool("multicrafter.show-per-second");
-            table.check("Show per second? ", perSecond, b -> {
+            table.check("@ui.show-per-second", perSecond, b -> {
                 Core.settings.put("multicrafter.show-per-second", b);
-                stats.remove(Stat.output);
-                setStats();
+                Vars.ui.content.show(this);
             });
             table.row();
             
