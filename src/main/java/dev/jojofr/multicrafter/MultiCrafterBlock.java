@@ -992,8 +992,8 @@ public class MultiCrafterBlock extends Block {
             }
             
             return new Bar(
-                Core.bundle.format("bar.poweroutput", Strings.fixed(b.getPowerProduction() * 60f * b.timeScale(), 1)),
-                Pal.powerBar,
+                () -> Core.bundle.format("bar.poweroutput", Strings.fixed(b.getPowerProduction() * 60f * b.timeScale(), 1)),
+                () -> Pal.powerBar,
                 () -> b.efficiency
             );
         });
@@ -1003,8 +1003,8 @@ public class MultiCrafterBlock extends Block {
             }
             
             return new Bar(
-                Core.bundle.format("bar.heatpercent", (int) (b.heat + 0.01f), (int) (b.efficiencyScale() * 100 + 0.01f)),
-                Pal.lightOrange,
+                () -> Core.bundle.format("bar.heatpercent", (int) (b.heat + 0.01f), (int) (b.efficiencyScale() * 100 + 0.01f)),
+                () -> Pal.lightOrange,
                 b::heatFrac
             );
         });
