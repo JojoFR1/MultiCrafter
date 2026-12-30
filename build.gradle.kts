@@ -3,7 +3,7 @@ import java.net.URI
 plugins { java }
 
 group = "dev.jojofr.multicrafter"
-version = "1.5.4"
+version = "1.6.0"
 
 // Mindustry version to depend on.
 // Valid values:

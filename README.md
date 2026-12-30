@@ -63,8 +63,12 @@ ivy {
 Then, add the following to your dependencies:
 
 ```gradle
-compileOnly 'JojoFR1:MultiCrafter:v1.5.4'
+compileOnly 'JojoFR1:MultiCrafter:v1.6.0'
 ```
+
+## Compatibility
+
+Saves, schematics and multiplayer store the position of the recipe in the list. When you update your mod, add new recipes at the end, and never remove or reorder the existing ones.
 
 ## Contributing
 
