@@ -99,7 +99,7 @@ public class RecipeDialog extends BaseDialog {
                     bar.field(search, text -> {
                         search = text;
                         rebuildList();
-                    }).growX().get().setMessageText("@player.search");
+                    }).growX().get().setMessageText("@players.search");
                 }).growX().padBottom(8f).row();
             }
             side.pane(Styles.smallPane, list).scrollX(false).width(LIST_WIDTH + 24f);

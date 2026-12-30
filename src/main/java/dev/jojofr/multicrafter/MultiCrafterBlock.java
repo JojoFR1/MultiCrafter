@@ -178,7 +178,7 @@ public class MultiCrafterBlock extends Block {
         if (recipe.craftTime <= 0f) Log.warn("[MultiCrafter] '@': recipe '@' has a craft time of @, it must be above 0.", this.name, recipe.name, recipe.craftTime);
         
         warnIfTooMuch(recipe, recipe.input.getItems());
-        warnIfTooMuch(recipe, recipe.input.getLiquids());
+        if (!recipe.randomOutput) warnIfTooMuch(recipe, recipe.output.getItems());
         
         for (Item item : recipe.byproducts) {
             if (!recipe.output.acceptItem(item))
@@ -190,12 +190,6 @@ public class MultiCrafterBlock extends Block {
         for (ItemStack stack : stacks) {
             if (stack.amount > itemCapacity)
                 Log.warn("[MultiCrafter] '@': recipe '@' can never run, it has @ '@' but the 'itemCapacity' of the block is @.", this.name, recipe.name, stack.amount, stack.item.name, itemCapacity);
-        }
-    }
-    private void warnIfTooMuch(Recipe recipe, LiquidStack[] stacks) {
-        for (LiquidStack stack : stacks) {
-            if (stack.amount > liquidCapacity)
-                Log.warn("[MultiCrafter] '@': recipe '@' can never run, it has @ '@' but the 'liquidCapacity' of the block is @.", this.name, recipe.name, stack.amount, stack.liquid.name, liquidCapacity);
         }
     }
     
@@ -293,7 +287,7 @@ public class MultiCrafterBlock extends Block {
         }
         
         if (consumePayloads) {
-            consume(new ConsumePayloadDynamic((MultiCrafterBuild build) -> build.currentRecipe == null ? NO_PAYLOADS_SEQ : build.currentRecipe.input.getPayloads()));
+            consume(new ConsumePayloadDynamic((MultiCrafterBuild build) -> build.currentRecipe == null || !build.currentRecipe.input.hasPayloads() ? NO_PAYLOADS_SEQ : build.currentRecipe.input.getPayloads()));
         }
     }
     
@@ -534,7 +528,7 @@ public class MultiCrafterBlock extends Block {
                 else if (!canDestroy(stack.item)) return false;
             }
             
-            if (!output.hasLiquids()) return hasSpace || output.hasItems();
+            if (!output.hasLiquids()) return hasSpace || !output.hasItems();
             if (ignoreLiquidFullness) return true;
             
             boolean hasLiquidSpace = false;
