@@ -1,4 +1,4 @@
-package dev.jojofr.multicrafter.type.menu;
+package dev.jojofr.multicrafter.type.ui.menu;
 
 import arc.Core;
 import arc.graphics.Color;
@@ -57,7 +57,7 @@ public class RecipeDialog extends BaseDialog {
     }
     
     /** Adds the small button that opens the dialog, with the curren recipe on it */
-    static void addButton(Table table, MultiCrafterBlock.MultiCrafterBuild build) {
+    public static void addButton(Table table, MultiCrafterBlock.MultiCrafterBuild build) {
         table.button(button -> {
             RecipeUI.addTitle(button, build.currentRecipe);
             button.image(Icon.pencil).size(24f).scaling(Scaling.fit).padRight(8f);

@@ -1,4 +1,4 @@
-package dev.jojofr.multicrafter.type.menu;
+package dev.jojofr.multicrafter.type.ui.menu;
 
 import arc.graphics.g2d.TextureRegion;
 import arc.scene.ui.Image;
@@ -11,13 +11,13 @@ import dev.jojofr.multicrafter.type.Recipe;
 import mindustry.ui.Styles;
 
 /** A grid of icons, like the item selection of a sorter. Smallest menu, details are in the tooltips. */
-final class IconMenu {
+public final class IconMenu {
     private static final int COLUMNS = 5;
     private static final float SIZE = 48f;
     
     private IconMenu() {}
     
-    static void build(Table table, MultiCrafterBlock.MultiCrafterBuild build) {
+    public static void build(Table table, MultiCrafterBlock.MultiCrafterBuild build) {
         Seq<Recipe> recipes = ((MultiCrafterBlock) build.block).recipes;
         
         Table icons = new Table();

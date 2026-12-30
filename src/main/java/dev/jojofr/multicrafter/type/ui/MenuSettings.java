@@ -1,4 +1,4 @@
-package dev.jojofr.multicrafter.type.menu;
+package dev.jojofr.multicrafter.type.ui;
 
 import arc.Core;
 import arc.graphics.Color;

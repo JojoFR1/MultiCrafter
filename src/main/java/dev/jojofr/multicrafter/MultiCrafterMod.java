@@ -3,7 +3,7 @@ package dev.jojofr.multicrafter;
 import arc.graphics.Color;
 import arc.util.Log;
 import dev.jojofr.multicrafter.type.DrawRecipe;
-import dev.jojofr.multicrafter.type.menu.MenuSettings;
+import dev.jojofr.multicrafter.type.ui.MenuSettings;
 import dev.jojofr.multicrafter.world.AttributeMultiCrafterBlock;
 import mindustry.Vars;
 import mindustry.gen.Icon;

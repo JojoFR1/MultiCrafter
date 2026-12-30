@@ -11,7 +11,7 @@ jsonRecipes: [ # /!\ 'recipes' won't work as it is only for internal and Java mo
     {
         name: first-basic
         input: {
-            items: ["coal/1", "sand/2"]
+            items: ["coal/1", "sand/5", "sand/2"]
             power: 0.333
         }
         output: {

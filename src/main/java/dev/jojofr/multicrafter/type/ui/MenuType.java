@@ -1,9 +1,9 @@
-package dev.jojofr.multicrafter.type.menu;
+package dev.jojofr.multicrafter.type.ui;
 
 import arc.scene.ui.layout.Table;
 import dev.jojofr.multicrafter.MultiCrafterBlock;
 
-/** A menu to chose the recipe of a crafter. See {@link MenuTypes} for the ones provided by the library. */
+/** A menu to choose the recipe of a crafter. See {@link MenuTypes} for the ones provided by the library. */
 @FunctionalInterface
 public interface MenuType {
     /**

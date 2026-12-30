@@ -3,7 +3,7 @@ package dev.jojofr.multicrafter;
 import dev.jojofr.multicrafter.type.DrawRecipe;
 import dev.jojofr.multicrafter.type.IOEntry;
 import dev.jojofr.multicrafter.type.Recipe;
-import dev.jojofr.multicrafter.type.menu.MenuTypes;
+import dev.jojofr.multicrafter.type.ui.MenuTypes;
 import dev.jojofr.multicrafter.world.AttributeMultiCrafterBlock;
 import mindustry.content.Fx;
 import mindustry.content.Items;

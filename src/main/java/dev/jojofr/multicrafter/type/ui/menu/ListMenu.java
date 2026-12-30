@@ -1,4 +1,4 @@
-package dev.jojofr.multicrafter.type.menu;
+package dev.jojofr.multicrafter.type.ui.menu;
 
 import arc.scene.ui.layout.Table;
 import arc.struct.Seq;
@@ -6,12 +6,12 @@ import dev.jojofr.multicrafter.MultiCrafterBlock;
 import dev.jojofr.multicrafter.type.Recipe;
 
 /** One line per recipe: icon, name, and what it produces. */
-final class ListMenu {
+public final class ListMenu {
     private static final float WIDTH = 340f, HEIGHT = 40f;
     
     private ListMenu() {}
     
-    static void build(Table table, MultiCrafterBlock.MultiCrafterBuild build) {
+    public static void build(Table table, MultiCrafterBlock.MultiCrafterBuild build) {
         Seq<Recipe> recipes = ((MultiCrafterBlock) build.block).recipes;
         
         Table lines = new Table();

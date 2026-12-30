@@ -1,4 +1,4 @@
-package dev.jojofr.multicrafter.type.menu;
+package dev.jojofr.multicrafter.type.ui.menu;
 
 import arc.scene.ui.layout.Table;
 import arc.struct.Seq;
@@ -10,10 +10,10 @@ import mindustry.world.meta.Stat;
 import mindustry.world.meta.StatValues;
 
 /** One card per recipe, with everything it uses and makes. */
-final class CardMenu {
+public final class CardMenu {
     private CardMenu() {}
     
-    static void build(Table table, MultiCrafterBlock.MultiCrafterBuild build, int columns) {
+    public static void build(Table table, MultiCrafterBlock.MultiCrafterBuild build, int columns) {
         MultiCrafterBlock block = (MultiCrafterBlock) build.block;
         Seq<Recipe> recipes = block.recipes;
         

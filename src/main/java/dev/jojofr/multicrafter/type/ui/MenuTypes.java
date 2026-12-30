@@ -1,10 +1,14 @@
-package dev.jojofr.multicrafter.type.menu;
+package dev.jojofr.multicrafter.type.ui;
 
 import arc.Core;
 import arc.scene.ui.layout.Table;
 import arc.util.Log;
 import arc.util.Nullable;
 import dev.jojofr.multicrafter.MultiCrafterBlock;
+import dev.jojofr.multicrafter.type.ui.menu.CardMenu;
+import dev.jojofr.multicrafter.type.ui.menu.IconMenu;
+import dev.jojofr.multicrafter.type.ui.menu.ListMenu;
+import dev.jojofr.multicrafter.type.ui.menu.RecipeDialog;
 
 /** The menus provided by the library.*/
 public enum MenuTypes implements MenuType {
