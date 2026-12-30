@@ -177,20 +177,19 @@ public class MultiCrafterBlock extends Block {
     private void warnIfPossible(Recipe recipe) {
         if (recipe.craftTime <= 0f) Log.warn("[MultiCrafter] '@': recipe '@' has a craft time of @, it must be above 0.", this.name, recipe.name, recipe.craftTime);
         
-        warnIfTooMuch(recipe, recipe.input.getItems());
-        if (!recipe.randomOutput) warnIfTooMuch(recipe, recipe.output.getItems());
-        
-        for (Item item : recipe.byproducts) {
-            if (!recipe.output.acceptItem(item))
-                Log.warn("[MultiCrafter] '@': recipe '@' has '@' as a byproduct, but does not output it.", name, recipe.name, item.name);
-        }
-    }
-    
-    private void warnIfTooMuch(Recipe recipe, ItemStack[] stacks) {
-        for (ItemStack stack : stacks) {
+        for (ItemStack stack : recipe.input.getItems())
             if (stack.amount > itemCapacity)
                 Log.warn("[MultiCrafter] '@': recipe '@' can never run, it has @ '@' but the 'itemCapacity' of the block is @.", this.name, recipe.name, stack.amount, stack.item.name, itemCapacity);
+        
+        for (ItemStack stack : recipe.output.getItems()) {
+            boolean destroyed = dumpExtraItems || Structs.contains(recipe.byproducts, stack.item);
+            if (!recipe.randomOutput && !destroyed && stack.amount > itemCapacity)
+                Log.warn("[MultiCrafter] '@': recipe '@' can never run, it outputs @ '@' but the 'itemCapacity' of the block is @.", this.name, recipe.name, stack.amount, stack.item.name, itemCapacity);
         }
+        
+        for (Item item : recipe.byproducts)
+            if (!recipe.output.acceptItem(item))
+                Log.warn("[MultiCrafter] '@': recipe '@' has '@' as a byproduct, but does not output it.", name, recipe.name, item.name);
     }
     
     /** @return the recipe that a config (a schematic for example) points to, or the first one if the config is invalid. */
@@ -524,8 +523,9 @@ public class MultiCrafterBlock extends Block {
             boolean hasSpace = output.hasPower() || output.hasHeat() || output.hasPayloads();
             for (ItemStack stack : output.getItems()) {
                 int amount = currentRecipe.randomOutput ? 1 : stack.amount;
-                if (items.get(stack.item) + amount <= itemCapacity) hasSpace = true;
-                else if (!canDestroy(stack.item)) return false;
+                int stored = items.get(stack.item);
+                if (stored + amount > itemCapacity && !canDestroy(stack.item)) return false;
+                if (stored < itemCapacity) hasSpace = true;
             }
             
             if (!output.hasLiquids()) return hasSpace || !output.hasItems();
