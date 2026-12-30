@@ -99,7 +99,8 @@ public class MultiCrafterBlock extends Block {
     public boolean hasRandomOutputRecipes = false;
     
     public DrawBlock drawer = new DrawDefault();
-    public transient MenuType menuType = MenuTypes.DEFAULT;
+    /** The menu to choose a recipe. The player can replace it by another one of {@link MenuTypes} in the settings. */
+    public transient MenuType menuType = MenuTypes.LIST;
     /** Internal use only, for JSON parsing. Use {@link #menuType} instead. */
     @Nullable public String menu = null;
     
@@ -860,7 +861,7 @@ public class MultiCrafterBlock extends Block {
         public void buildConfiguration(Table table) {
             if (autoSelectRecipe) return;
             
-            menuType.build(table, this);
+            MenuTypes.forPlayer(menuType).build(table, this);
         }
         
         @Override

@@ -3,6 +3,7 @@ package dev.jojofr.multicrafter;
 import dev.jojofr.multicrafter.type.DrawRecipe;
 import dev.jojofr.multicrafter.type.IOEntry;
 import dev.jojofr.multicrafter.type.Recipe;
+import dev.jojofr.multicrafter.type.menu.MenuTypes;
 import dev.jojofr.multicrafter.world.AttributeMultiCrafterBlock;
 import mindustry.content.Fx;
 import mindustry.content.Items;
@@ -33,6 +34,9 @@ public class ExampleBlocks {
             // If true, the selection menu will be disabled and the recipe will be selected based off the input and weights.
             // This system is experimental and may not work as expected in all cases.
             autoSelectRecipe = false;
+            
+            // The menu to choose a recipe, from 'MenuTypes' or your own 'MenuType' implementation. The player can replace it by another one of 'MenuTypes' in the settings.
+            menuType = MenuTypes.LIST;
             
             // The side(s) the output liquids of a recipe are dumped to, same as the vanilla crafters 'liquidOutputDirections'.
             // All recipes will use the same output directions. One slot correspond to the liquid at the same index in the recipe liquids output list, if you have less slots than liquids, it will default to all sides.

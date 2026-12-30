@@ -48,6 +48,10 @@ drawer: {
 # This system is experimental and may not work as expected in all cases.
 autoSelectRecipe: false
 
+# The menu to choose a recipe. The player can replace it by another one in the settings.
+# Values: cards, cardsWide, icons, list, fullScreen (a button that opens a detailed screen, best with many recipes)
+menu: list
+
 # The side(s) the output liquids of a recipe are dumped to, same as the vanilla crafters 'liquidOutputDirections'.
 # All recipes will use the same output directions. One slot correspond to the liquid at the same index in the recipe liquids output list, if you have less slots than liquids, it will default to all sides.
 # Values: -1 = all sides, 0 = right, 1 = up, 2 = left, 3 = down, relative to the block rotation.
