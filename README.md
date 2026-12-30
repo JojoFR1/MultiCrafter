@@ -81,7 +81,7 @@ Building requires **JDK 17** or later.
 
 ### Desktop
 
-At the root of the project, use the following command: `./gradlew jar` for the mod, or `./gradlew jarLib` for the library.
+At the root of the project, use the following command: `./gradlew jar`.
 
 Once the build process is finished, the output will be present in `./build/libs/MultiCrafterDesktop.jar`.
 
@@ -97,8 +97,8 @@ Once the build process is finished, the output will be present in `./build/libs/
 
 You can simply take the generated (mod) JAR file and put it in the `mods` folder of your Mindustry installation.
 
-For development purposes, you can run the mod directly in a local, separate instance, of Mindustry from the
-command line using: `./gradlew run` or `./gradlew runAndroid` for Android testing (doesn't require the Android jar).
+For development purposes, you can run the mod directly in a local, separate instance, of Mindustry from the 
+command line using: `./gradlew run`.
 
 ## Credits
 
