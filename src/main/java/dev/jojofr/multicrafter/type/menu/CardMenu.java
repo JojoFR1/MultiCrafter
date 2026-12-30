@@ -7,10 +7,7 @@ import dev.jojofr.multicrafter.type.Recipe;
 import dev.jojofr.multicrafter.world.AttributeMultiCrafterBlock;
 import mindustry.gen.Icon;
 import mindustry.world.meta.Stat;
-import mindustry.world.meta.StatValue;
 import mindustry.world.meta.StatValues;
-
-import javax.swing.*;
 
 /** One card per recipe, with everything it uses and makes. */
 final class CardMenu {

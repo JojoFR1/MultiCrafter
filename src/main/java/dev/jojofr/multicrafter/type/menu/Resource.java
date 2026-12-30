@@ -15,8 +15,6 @@ import mindustry.gen.Icon;
 import mindustry.graphics.Pal;
 import mindustry.type.ItemStack;
 
-import javax.swing.*;
-
 /** One input or output of a recipe, ready to be displayed. */
 final class Resource {
     final TextureRegion icon;
