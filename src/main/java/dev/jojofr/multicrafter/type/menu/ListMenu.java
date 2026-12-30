@@ -21,7 +21,7 @@ final class ListMenu {
             lines.add(RecipeUI.button(build, i, button -> {
                 button.addListener(new RecipeUI.RecipeTooltip(recipe));
                 RecipeUI.addTitle(button, recipe);
-                RecipeUI.addResource(button.marginRight(6f), Resource.of(recipe, recipe.input));
+                RecipeUI.addResources(button.marginRight(6f), Resource.of(recipe, recipe.input));
             })).row();
         }
         

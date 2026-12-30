@@ -46,7 +46,7 @@ final class RecipeUI {
     }
     
     /** Adds the resources next to each other, with their icon and amount. */
-    static void addResource(Table table, Seq<Resource> resources) {
+    static void addResources(Table table, Seq<Resource> resources) {
         for (Resource resource : resources) {
             Image icon = new Image(resource.icon).setScaling(Scaling.fit);
             icon.setColor(resource.color);
@@ -77,9 +77,9 @@ final class RecipeUI {
             container.background(Styles.black8).margin(8f);
             container.add(recipe.localizedName).color(Pal.accent).left().row();
             container.table(line -> {
-                addResource(line, Resource.of(recipe, recipe.input));
+                addResources(line, Resource.of(recipe, recipe.input));
                 line.image(Icon.rightSmall).padRight(6f);
-                addResource(line, Resource.of(recipe, recipe.output));
+                addResources(line, Resource.of(recipe, recipe.output));
                 line.add(Resource.format(recipe.craftTime / 60f) + " " + Core.bundle.get("unit.seconds")).color(Color.lightGray).padLeft(6f);
             }).left().padTop(4f);
         }

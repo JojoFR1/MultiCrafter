@@ -28,8 +28,8 @@ public enum MenuTypes implements MenuType {
     ICONS("icons", IconMenu::build),
     /** A list of recipes with their icon, name, and what they produce. */
     LIST("list", ListMenu::build),
-    // TODO
-    FULLSCREEN("fullScreen", DEFAULT);
+    /** A fullscreen dialog with a list of recipes on one side, and everything about the selected recipe on the other side. */
+    FULLSCREEN("fullScreen", RecipeDialog::addButton);
     
     /** Name used in JSON, and to save the choice of the player. */
     public final String name;
