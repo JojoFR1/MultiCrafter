@@ -154,10 +154,13 @@ val gameDataDir = layout.projectDirectory.dir("run/data")
 
 tasks.register("downloadGame") {
     outputs.file(gameFile)
+    val url = "https://github.com/Anuken/Mindustry/releases/download/${mindustryGameVersion}/Mindustry.jar"
+    val targetFile = gameFile.asFile
+
+    inputs.property("url", url)
+    outputs.file(targetFile)
 
     doLast {
-        val url = "https://github.com/Anuken/Mindustry/releases/download/${mindustryGameVersion}/Mindustry.jar"
-        val targetFile = gameFile.asFile
         targetFile.parentFile.mkdirs()
 
         URI.create(url).toURL().openStream().use { input ->
