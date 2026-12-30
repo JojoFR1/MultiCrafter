@@ -146,6 +146,8 @@ public class MultiCrafterBlock extends Block {
         configurable = !autoSelectRecipe;
         
         for (Recipe recipe : recipes) {
+            warnIfPossible(recipe);
+            
             if (!hasItems && recipe.hasItems()) hasItems = true;
             if (!hasLiquids && recipe.hasLiquids()) hasLiquids = true;
             if (!hasPower && recipe.hasPower()) hasPower = true;
@@ -170,6 +172,31 @@ public class MultiCrafterBlock extends Block {
         setupConsumers();
         
         super.init();
+    }
+    
+    private void warnIfPossible(Recipe recipe) {
+        if (recipe.craftTime <= 0f) Log.warn("[MultiCrafter] '@': recipe '@' has a craft time of @, it must be above 0.", this.name, recipe.name, recipe.craftTime);
+        
+        warnIfTooMuch(recipe, recipe.input.getItems());
+        warnIfTooMuch(recipe, recipe.input.getLiquids());
+        
+        for (Item item : recipe.byproducts) {
+            if (!recipe.output.acceptItem(item))
+                Log.warn("[MultiCrafter] '@': recipe '@' has '@' as a byproduct, but does not output it.", name, recipe.name, item.name);
+        }
+    }
+    
+    private void warnIfTooMuch(Recipe recipe, ItemStack[] stacks) {
+        for (ItemStack stack : stacks) {
+            if (stack.amount > itemCapacity)
+                Log.warn("[MultiCrafter] '@': recipe '@' can never run, it has @ '@' but the 'itemCapacity' of the block is @.", this.name, recipe.name, stack.amount, stack.item.name, itemCapacity);
+        }
+    }
+    private void warnIfTooMuch(Recipe recipe, LiquidStack[] stacks) {
+        for (LiquidStack stack : stacks) {
+            if (stack.amount > liquidCapacity)
+                Log.warn("[MultiCrafter] '@': recipe '@' can never run, it has @ '@' but the 'liquidCapacity' of the block is @.", this.name, recipe.name, stack.amount, stack.liquid.name, liquidCapacity);
+        }
     }
     
     /** @return the recipe that a config (a schematic for example) points to, or the first one if the config is invalid. */

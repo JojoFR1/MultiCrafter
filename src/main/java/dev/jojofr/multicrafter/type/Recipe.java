@@ -111,8 +111,8 @@ public class Recipe extends UnlockableContent {
     public Recipe(String name, Cons<IOEntry> input, Cons<IOEntry> output, float craftTime) {
         super(name);
         
-        this.input = configure(input).removeDuplicate(name);
-        this.output = configure(output).removeDuplicate(name);
+        this.input = configure(input).warnDuplicate(name);
+        this.output = configure(output).warnDuplicate(name);
         this.craftTime = craftTime;
         
         this.localizedName = Core.bundle.get(getContentTypeName() + "." + this.name + ".name", defaultName());
@@ -318,10 +318,10 @@ public class Recipe extends UnlockableContent {
      *
      * @param randomOutput whether to enable random output
      * @return             this recipe, for chaining
-     * @throws IllegalArgumentException if the recipe has non-item outputs
+     * @throws IllegalArgumentException if random output is enabled and the recipe has non-item outputs
      */
     public Recipe isRandomOutput(boolean randomOutput) {
-        if (output.hasLiquids() || output.hasPower() || output.hasHeat() || output.hasPayloads())
+        if (randomOutput && (output.hasLiquids() || output.hasPower() || output.hasHeat() || output.hasPayloads()))
             throw new IllegalArgumentException("Recipe '" + this.name + "' is set to random output, but has non-item outputs. Random output only works with items.");
         
         this.randomOutput = randomOutput;

@@ -1,10 +1,12 @@
 package dev.jojofr.multicrafter.type;
 
 import arc.scene.ui.layout.Table;
+import arc.struct.ObjectSet;
 import arc.struct.Seq;
 import arc.util.Log;
 import arc.util.Nullable;
 import dev.jojofr.multicrafter.meta.SimpleStatValues;
+import mindustry.ctype.UnlockableContent;
 import mindustry.type.*;
 import mindustry.world.blocks.payloads.Payload;
 
@@ -289,32 +291,26 @@ public class IOEntry {
     }
     
     /**
-     * Removes duplicate resources from this entry.
-     * <p>
-     * When duplicates are found, only the first occurrence is kept and a warning is logged.
+     * Logs a warning for each resource that is listed more than once in this entry.
      *
      * @param name the recipe name, used for logging.
      * @return     this entry, for chaining.
      */
-    public IOEntry removeDuplicate(String name) {
-        if (hasItems()) items = removeDuplicates(items).toArray(ItemStack.class);
-        if (hasLiquids()) liquids = removeDuplicates(liquids).toArray(LiquidStack.class);
-        if (hasPayloads()) payloads = removeDuplicates(payloads.toArray(PayloadStack.class));
+    public IOEntry warnDuplicate(String name) {
+        ObjectSet<UnlockableContent> seen = new ObjectSet<>();
+        for (ItemStack stack : getItems()) warnIfSeen(seen, stack.item, name);
+        for (LiquidStack stack : getLiquids()) warnIfSeen(seen, stack.liquid, name);
+        for (PayloadStack stack : getPayloads()) warnIfSeen(seen, stack.item, name);
         
         return this;
     }
     
-    private <T> Seq<T> removeDuplicates(T[] array) {
-        Seq<T> unique = new Seq<>(array.length);
-        
-        for (T element : array) {
-            if (unique.contains(other -> other == element)) {
-                Log.warn("Duplicate element '@' found in IOEntry, ignoring.", element.toString());
-                continue;
-            }
-            unique.add(element);
-        }
-        
-        return unique;
+    private static void warnIfSeen(ObjectSet<UnlockableContent> seen, UnlockableContent content, String name) {
+        if (!seen.add(content))
+            Log.warn("[MultiCrafter] Recipe '@' has '@' twice on the same side. Use a single stack with the total amount.", name, content.name);
     }
+    
+    /** @deprecated It never actually removed anything. Use {@link #warnDuplicate(String)} instead. */
+    @Deprecated(since = "1.6.0")
+    public IOEntry removeDuplicate(String name) { return warnDuplicate(name); }
 }
